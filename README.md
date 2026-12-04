@@ -1,32 +1,65 @@
-# Dark Period Research
+# How long is the dark period? Data and model
 
-This repository is Joel Waugh's open research and notes on the dark period: the stretch where AI-driven vulnerability discovery pushes disclosures faster than defenders can patch.
+A reproducible, public-data-only evidence base and model for the question: *how long does the AI-driven vulnerability surge leave defenders behind?* All inputs come from public sources and can be re-fetched. Nothing here depends on any organization's internal data.
 
-The National Vulnerability Database (NVD) averaged about 17,139 CVEs a month in Oct-Nov 2026, against about 4,012 a month in 2025.
+## Layout
 
-Papers, figures, data, and models will be added over time.
+```
+data/
+  MANIFEST.json dated manifest of the raw snapshot (sources, access dates, sha256) (committed)
+  raw/          public pulls (CISA KEV JSON, NVD monthly counts, FIRST EPSS scores) (gitignored; re-fetch)
+  reference/    capacity_benchmarks.csv: figures transcribed from public reports (DBIR, CISA, Bitsight) with URLs
+  processed/    derived CSVs, measured_inputs.json (the only bridge from data to model), model outputs
+  README.md     provenance and definitions
+model/
+  config.toml   every parameter: measured inputs vs labeled assumptions, scenarios, Monte Carlo ranges
+  dark_period_model.py
+scripts/
+  fetch_data.py              re-download all raw data
+  process_data.py            raw → processed + measured_inputs.json
+  stress_vulnzero18.py       stress-tests the ~18-month "vulnzero" scenario
+  make_figures.py            rebuilds every figure in figures/
+  build_verification_table.py  writes the claim and evidence register (docs/verification.md + data/processed/verification.csv)
+figures/        generated PNGs (do not edit by hand)
+docs/
+  verification.md   claim and evidence register for the paper (tag, source URL, date accessed)
+  evidence-gaps.md  evidence against the thesis, and remaining gaps
+paper/          dark-period.md (paper source) and dark-period.pdf (rendered); build_pdf.py
+LICENSE         content: CC BY-NC 4.0 (full license text)
+LICENSE-CODE    code: PolyForm Noncommercial 1.0.0, including the Required Notice
+NOTICE.md       AI-assistance disclosure and copyright claim
+```
 
-## Evidence tags
+## Reproduce
 
-Papers tag each claim by the kind of evidence behind it:
+```bash
+pip install -r requirements.txt
+python scripts/fetch_data.py          # ~6 min (NVD rate limit without an API key)
+python scripts/process_data.py
+python model/dark_period_model.py     # scenarios + 20,000-draw Monte Carlo + sensitivity grid
+python scripts/stress_vulnzero18.py
+python scripts/make_figures.py
+python scripts/build_verification_table.py
+```
 
-- **Confirmed** — first-hand source opened.
-- **Reported** — secondary or vendor figures.
-- **Estimate** — from a model.
-- **Speculation** — judgement without direct data.
+## Model in one paragraph
+
+Exploitable inflow E(t) = disclosures D(t) × exploitable share s(t); defender capacity C(t) retires exploitable items; backlog B(t) = max(0, B(t−1) + E − C). D(0) and s(0) are measured (NVD; CISA-KEV cohort share). Everything about C(t), and the future of D and s, is an assumption, labeled as such in `model/config.toml`. **The model does not forecast duration.** It shows that duration is set almost entirely by one unmeasured ratio: long-run growth in capacity versus long-run growth in exploitable inflow.
+
+## The watch area: defender capacity
+
+The headline finding is that no public dataset measures defender retirement capacity, and every duration estimate depends on it. Section 4 of the paper defines it and proposes eight public indicators (C1–C5 capacity, D1–D3 demand). D1 and D2 are reproduced here (`kev_remediation_windows_monthly.csv`, `kev_share_by_cve_year.csv`); C1–C4 come from published reports (`data/reference/capacity_benchmarks.csv`).
+
+## Status
+
+Public draft 0.2 (December 2026). Not yet published.
+
+Copyright 2026 Joel Waugh (https://github.com/joeldwaugh). This work was conceived, directed, reviewed, edited and arranged by Joel Waugh, with substantial assistance from AI assistants in drafting text and code. See `NOTICE.md`.
 
 ## License
 
-Written content, figures, and data are under the Creative Commons Attribution-NonCommercial 4.0 International License (CC BY-NC 4.0). See [LICENSE](LICENSE).
-
-Code is under the PolyForm Noncommercial License 1.0.0. See [LICENSE-CODE](LICENSE-CODE).
-
-Commercial use requires Joel's permission.
-
-## Disclaimer
-
-This is personal research. The views are Joel's own. Nothing here represents any employer.
-
-## Author
-
-Joel Waugh, GitHub [@joeldwaugh](https://github.com/joeldwaugh)
+- **Code** (`scripts/`, `model/`): PolyForm Noncommercial License 1.0.0. See [LICENSE-CODE](LICENSE-CODE).
+  Required Notice: Copyright 2026 Joel Waugh (https://github.com/joeldwaugh)
+- **Content** (`paper/`, `docs/`, `figures/`, `data/processed/`, `data/reference/`, READMEs): Creative Commons Attribution-NonCommercial 4.0 International (CC BY-NC 4.0). See [LICENSE](LICENSE).
+- **Authorship and AI assistance:** See [NOTICE.md](NOTICE.md).
+- **Upstream data** downloaded by `scripts/fetch_data.py` (CISA KEV, NIST NVD, FIRST EPSS) is not redistributed here and remains under its publishers' terms. Figures transcribed into `data/reference/` keep attribution to the cited reports.

@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Raw pulls are reproducible with scripts/fetch_data.py; data/MANIFEST.json records the snapshot used.
+data/raw/*
+!data/raw/.gitkeep
+paper/build/
