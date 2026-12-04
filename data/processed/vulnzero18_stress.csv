@@ -1,0 +1,10 @@
+case,changed_parameters,exit_month,drain_month
+base case,-,19,31
+capacity stays flat (x1),capacity_max_multiple=1.0,none in 120,none in 120
+capacity x1.5,capacity_max_multiple=1.5,25,51
+capacity x3,capacity_max_multiple=3.0,13,20
+exploitable share doubles,s_max_multiple=2.0,none in 120,none in 120
+exploitable share triples,s_max_multiple=3.0,none in 120,none in 120
+vulnzero arrives at month 30,depletion_mid=30,28,47
+vulnzero at half strength,depletion=8000,none in 120,none in 120
+vulnzero never arrives,depletion=0,none in 120,none in 120

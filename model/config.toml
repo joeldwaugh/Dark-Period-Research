@@ -1,0 +1,77 @@
+# Dark-period flow-and-queue model: parameters.
+# MEASURED inputs are filled from data/processed/measured_inputs.json by scripts/process_data.py.
+# Everything under [assumptions.*] is an ASSUMPTION: illustrative, uncalibrated, and meant to be argued with.
+
+[run]
+months = 120            # horizon; 0 = Dec 2026
+persistence_months = 6  # exit requires E < C for this many consecutive months AND a falling backlog
+monte_carlo_draws = 20000
+seed = 20261203
+
+[measured]
+# Overwritten at run time from data/processed/measured_inputs.json; values here are fallbacks only.
+d0_cves_per_month = 17000        # NVD published CVEs/month, Sep-Nov 2026 mean
+s0_cisa_kev_cohort = 0.0023      # CVE-2026 IDs in CISA KEV / CVE-2026 IDs in EPSS universe (immature floor)
+s_mature_cisa_kev_2024 = 0.0043  # same ratio for the 2024 cohort (about 2 years of maturation)
+
+# Scenario assumptions. r0 = initial defender capacity / initial exploitable inflow (dimensionless).
+# r0 < 1 means a backlog is already growing at month 0; r0 > 1 means no dark period at month 0.
+[assumptions.optimistic]
+surge_increment = 3000      # extra CVEs/month at plateau
+surge_mid = 6
+depletion = 12000           # CVEs/month removed as mature code depletes and pre-release AI review spreads
+depletion_mid = 24
+s_max_multiple = 1.5        # long-run exploitable share as a multiple of the MATURED cohort share
+share_mid = 24
+r0 = 0.9
+capacity_max_multiple = 4.0 # long-run capacity as a multiple of initial capacity
+capacity_mid = 12
+
+[assumptions.middle]
+surge_increment = 8000
+surge_mid = 6
+depletion = 9000
+depletion_mid = 36
+s_max_multiple = 3.0
+share_mid = 30
+r0 = 0.8
+capacity_max_multiple = 3.0
+capacity_mid = 24
+
+[assumptions.pessimistic]
+surge_increment = 15000
+surge_mid = 4
+depletion = 5000
+depletion_mid = 48
+s_max_multiple = 8.0
+share_mid = 30
+r0 = 0.6
+capacity_max_multiple = 2.0
+capacity_mid = 36
+
+# "Vulnzero-18" scenario: Clinton's ~18-month horizon read literally as a statement about NEW bugs.
+# Inflow of new CVEs falls sharply around month 18 (Apr-Jun 2028) as cheap pre-release AI review spreads;
+# exploitable share stays at the matured cohort level (flat, per GTIG/VulnCheck); capacity doubles.
+# It is a scenario, not a forecast: nothing here is measured except D0 and s0.
+[assumptions.vulnzero18]
+surge_increment = 6000
+surge_mid = 6
+depletion = 16000
+depletion_mid = 18
+s_max_multiple = 1.0
+share_mid = 24
+r0 = 0.8
+capacity_max_multiple = 2.0
+capacity_mid = 18
+
+# Monte Carlo ranges (uniform) for the sensitivity sweep.
+[assumptions.ranges]
+surge_increment = [2000, 15000]
+surge_mid = [3, 12]
+depletion = [4000, 15000]
+depletion_mid = [18, 48]
+s_max_multiple = [1.0, 8.0]
+share_mid = [18, 36]
+r0 = [0.5, 1.2]
+capacity_max_multiple = [1.5, 5.0]
+capacity_mid = [9, 40]

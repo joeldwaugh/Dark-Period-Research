@@ -1,0 +1,4 @@
+matplotlib>=3.8
+numpy
+markdown>=3.5   # paper/build_pdf.py only
+img2pdf>=0.5    # paper/build_pdf.py only (also needs google-chrome and poppler-utils)

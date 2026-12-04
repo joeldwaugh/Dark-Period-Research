@@ -1,0 +1,46 @@
+{
+ "sources": {
+  "epss": {
+   "url": "https://epss.empiricalsecurity.com/epss_scores-current.csv.gz",
+   "accessed": "2026-12-03"
+  },
+  "nvd": {
+   "url": "https://services.nvd.nist.gov/rest/json/cves/2.0",
+   "accessed": "2026-12-03"
+  },
+  "kev": {
+   "url": "https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json",
+   "accessed": "2026-12-03"
+  }
+ },
+ "files": {
+  "cisa-kev-2026-12-03.json": {
+   "bytes": 1909400,
+   "sha256": "7c7386ea07bfd9704f802f930eec81bf14f70f3f103cd441f1c9e14e60b2a27e"
+  },
+  "epss-scores-2026-12-03.csv.gz": {
+   "bytes": 2928810,
+   "sha256": "d8f6f5220a19cd8c2755ed5eb6b98275a9b04858421d8a4e4401a42ccf35b943"
+  },
+  "nvd-monthly-published-2026-12-03.json": {
+   "bytes": 3211,
+   "sha256": "4ccf3d5647891c2cb57c4c418e72830b04a8061b944da1b6c4dd3952cd3513b0"
+  }
+ },
+ "summary": {
+  "kev": {
+   "catalogVersion": "2026.12.03",
+   "entries": 1811
+  },
+  "epss": {
+   "header": "#model_version:v2026.06.15,score_date:2026-12-03T12:00:22Z",
+   "rows": 418178
+  },
+  "nvd": {
+   "months": 48,
+   "first": "2023-01",
+   "last": "2026-12"
+  }
+ },
+ "note": "Raw files are not committed. Run scripts/fetch_data.py to re-download; hashes will differ for later snapshots."
+}
