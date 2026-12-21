@@ -2,6 +2,11 @@
 
 A reproducible, public-data-only evidence base and model for the question: *how long does the AI-driven vulnerability surge leave defenders behind?* All inputs come from public sources and can be re-fetched. Nothing here depends on any organization's internal data.
 
+## Papers
+
+- [How long is the dark period?](paper/dark-period.md) — Public draft 0.2 (December 2026). Rendered PDF: [paper/dark-period.pdf](paper/dark-period.pdf).
+- [Operating Under Intermittent Technology: A Multi-Level Action Agenda for the Dark Period](paper/operating-under-intermittent-technology.md) — Companion paper, Public draft 0.1 (December 2026).
+
 ## Layout
 
 ```
@@ -24,7 +29,7 @@ figures/        generated PNGs (do not edit by hand)
 docs/
   verification.md   claim and evidence register for the paper (tag, source URL, date accessed)
   evidence-gaps.md  evidence against the thesis, and remaining gaps
-paper/          dark-period.md (paper source) and dark-period.pdf (rendered); build_pdf.py
+paper/          dark-period.md (Public draft 0.2) and dark-period.pdf (rendered); operating-under-intermittent-technology.md (companion paper, Public draft 0.1); build_pdf.py
 LICENSE         content: CC BY-NC 4.0 (full license text)
 LICENSE-CODE    code: PolyForm Noncommercial 1.0.0, including the Required Notice
 NOTICE.md       AI-assistance disclosure and copyright claim
@@ -53,6 +58,8 @@ The headline finding is that no public dataset measures defender retirement capa
 ## Status
 
 Public draft 0.2 (December 2026). Not yet published.
+
+Companion paper: [Operating Under Intermittent Technology](paper/operating-under-intermittent-technology.md), Public draft 0.1 (December 2026).
 
 Copyright 2026 Joel Waugh (https://github.com/joeldwaugh). This work was conceived, directed, reviewed, edited and arranged by Joel Waugh, with substantial assistance from AI assistants in drafting text and code. See `NOTICE.md`.
 
